@@ -8,6 +8,7 @@ const Login =()=>{
     const navigate= useNavigate()
     const [username,setUserName] = useState("")
     const [password,setPassword] = useState("")
+    const [error_msg,setErrorMsg] = useState("")
     const onChangeUserName=(event)=>{
         setUserName(event.target.value)
     }
@@ -34,10 +35,10 @@ const Login =()=>{
                     navigate("/", {replace:true})
                     
                 } else {
-                    console.log(data.error_msg)
+                    setErrorMsg(data.error_msg)
                 }
             } catch (error) {
-                console.log("API Error:", error.message)
+                setErrorMsg("API Error:", error.message)
             }
         }
         checkValidPassword()
@@ -77,7 +78,7 @@ const Login =()=>{
         <form className='mt-6 ml-3' onSubmit={onSubmitForm}>
         {renderUserName()}
         {renderPassword()}
-        <p></p>
+        <p className='text-[#EF4444] text-[12px] ml-4'>{error_msg}</p>
         <div className='text-center mx-4 mt-8'>
             <button type="submit" className='w-full h-[40px] rounded-lg bg-[#F7931E] font-dm font-bold text-white text-[14px]'>
                 Login
