@@ -36,7 +36,7 @@ const Header=()=>{
 
         </div>
         {showMenu && 
-            <div className='menu-container flex justify-between ml-[24px]'>
+            <div className='menu-container flex justify-between ml-[24px] mb-[24px]'>
                 <div className='flex gap-5' >
                     <Link to="/" className='font-roboto text-base w-[42px] mt-5 h-[26px] font-medium'>Home</Link>
                     <Link to="/cart" className='font-roboto text-base w-[42px] mt-5 h-[26px] text-[#F7931E] font-medium'>Cart</Link>
