@@ -43,14 +43,18 @@ const ReactSlickCorousel = () => {
     };
 
     return (
-        <div className="container">
-        <Slider {...settings} className="h-[188px] ">
-            { corouserlImages.map(eachItem => (
-            <div key ={eachItem.id} >
-            <img className="h-[188px] w-full" src={eachItem.imageUrl} alt="slide 1" />
-            </div>
-            ))}
-        </Slider>
+        <div className="carousel-container h-[188px] w-full overflow-hidden md:h-[280px] md:rounded-lg">
+            <Slider {...settings} className="h-full w-full">
+                {corouserlImages.map(eachItem => (
+                    <div key={eachItem.id} className="h-full">
+                        <img
+                            className="block h-full w-full object-cover"
+                            src={eachItem.imageUrl}
+                            alt="restaurant offer"
+                        />
+                    </div>
+                ))}
+            </Slider>
         </div>
     );
 };

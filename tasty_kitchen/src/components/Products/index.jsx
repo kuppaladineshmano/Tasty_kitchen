@@ -32,7 +32,7 @@ const Products=()=>{
     useEffect(()=>{
         const getProducts=async()=>{
             const jwtToken = Cookies.get("jwt_token")
-            const apiUrl=`https://apis.ccbp.in/restaurants-list?offset=${offset}&limit=9&sort_by_rating=${activeOptionId}`
+            const apiUrl=`https://apis.ccbp.in/restaurants-list?offset=${offset}&limit=${limit}&sort_by_rating=${activeOptionId}`
             const options={
                 method:"GET",
                 headers:{
@@ -69,6 +69,7 @@ const Products=()=>{
     const onChangeSortby=(event)=>{
         setActiveOptionId(event.target.value)
         setOffset(0)
+        setActivePage(1)
     }
     const onClickDecreaseOffset=()=>{
         if (activePage > 1) {
@@ -84,11 +85,11 @@ const Products=()=>{
     }
     return(
         <>
-            <div className='flex items-center gap'>
+            <div className='flex items-center gap-2'>
                 <MdSort  className='mr-2 self-center'/>
-                <p className='self-center font-dm font-medium text-[16px] text-[#475569] leading[24px] h-[24px] tracking-[0px]'>Sort By</p>
+                <p className='self-center font-dm font-medium text-[16px] text-[#475569] leading-[24px] h-[24px] tracking-[0px]'>Sort By</p>
                 <select
-                    className='font-dm font-medium text-[16px] text-[#475569] leading[24px] h-[24px] tracking-[0px] bg-transparent border-none outline-none cursor-pointer'
+                    className='font-dm font-medium text-[16px] text-[#475569] leading-[24px] h-[24px] tracking-[0px] bg-transparent border-none outline-none cursor-pointer'
                     value={activeOptionId}
                     onChange={onChangeSortby}
                     >

@@ -12,3 +12,26 @@
     color: white;
     opacity: 1;
 }
+.carousel-container {
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .carousel-container {
+        border-radius: 0.5rem;
+    }
+}
+
+.carousel-container .slick-list {
+    overflow: hidden;
+}
+.carousel-container .slick-list,
+.carousel-container .slick-track,
+.carousel-container .slick-slide,
+.carousel-container .slick-slide > div {
+    height: 100%;
+}
+
+.carousel-container .slick-list {
+    overflow: hidden;
+}
